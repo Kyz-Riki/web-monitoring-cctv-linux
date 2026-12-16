@@ -81,7 +81,7 @@ streams:
 
   # === NVR Baru (192.168.1.100) ===
 
- streams:
+
   # === Channel D1 - D10 ===
   cam-001: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=1&subtype=1#transport=tcp#video=h264   
   cam-002: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=2&subtype=1#transport=tcp#video=h264  

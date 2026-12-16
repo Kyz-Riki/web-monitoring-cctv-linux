@@ -3,8 +3,8 @@
     {
       "id": "preset-monitor-1",
       "name": "Preset Monitor 1",
-      "columns": 8,
-      "rows": 5,
+      "columns": 7,
+      "rows": 4,
       "slots": [
         { "position": 0,  "camera_id": "cam-001" },
         { "position": 1,  "camera_id": "cam-002" },
@@ -56,7 +56,7 @@
         { "position": 13, "camera_id": "cam-040" },
         { "position": 14, "camera_id": "cam-041" },
         { "position": 15, "camera_id": "cam-042" },
-        { "position": 15, "camera_id": "cam-043" }
+        { "position": 16, "camera_id": "cam-043" }
       ]
     }
   ]
