@@ -4,14 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CCTV Video Wall — Dashboard</title>
-  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/main.css?v=6">
 </head>
 <body>
 
   <!-- Header -->
   <header class="app-header">
-    <h1>📹 CCTV Video Wall</h1>
-    <p>Sistem monitoring CCTV — kelola layout, preset, dan monitor</p>
+    <div class="header-row">
+      <div>
+        <h1>📹 CCTV Video Wall</h1>
+        <p>Sistem monitoring CCTV server-side — kelola kamera, layout, preset, dan monitor lintas perangkat</p>
+      </div>
+      <div class="header-status">
+        <span class="badge badge-blue" id="server-status-badge">Server: Menyambungkan...</span>
+        <span class="badge badge-gray" id="go2rtc-status-badge">go2rtc: ...</span>
+      </div>
+    </div>
   </header>
 
   <!-- Tab Bar -->
@@ -82,6 +90,7 @@
             <button class="btn btn-secondary btn-sm" data-grid-size="3x3">3×3</button>
             <button class="btn btn-secondary btn-sm" data-grid-size="4x4">4×4</button>
             <button class="btn btn-secondary btn-sm" data-grid-size="5x5">5×5</button>
+            <button class="btn btn-secondary btn-sm" data-grid-size="4x7">4×7</button>
             <button class="btn btn-secondary btn-sm" data-grid-size="4x8">4×8</button>
           </div>
         </div>
@@ -109,36 +118,11 @@
   <div class="tab-content" id="tab-monitors">
     <div class="section-header">
       <h2>Monitor Control</h2>
+      <button class="btn btn-primary" id="btn-add-monitor">+ Tambah Monitor</button>
     </div>
 
-    <div class="monitor-cards">
-
-      <!-- Monitor 1 -->
-      <div class="monitor-card">
-        <h3>🖥️ Monitor 1</h3>
-        <div class="monitor-preset-name" id="monitor-1-preset">Belum dipilih</div>
-        <select id="monitor-1-select">
-          <option value="">— Pilih Preset —</option>
-        </select>
-        <div class="monitor-actions">
-          <button class="btn btn-primary" id="btn-apply-m1">Terapkan</button>
-          <button class="btn btn-success" id="btn-open-m1">🔲 Buka Monitoring</button>
-        </div>
-      </div>
-
-      <!-- Monitor 2 -->
-      <div class="monitor-card">
-        <h3>🖥️ Monitor 2</h3>
-        <div class="monitor-preset-name" id="monitor-2-preset">Belum dipilih</div>
-        <select id="monitor-2-select">
-          <option value="">— Pilih Preset —</option>
-        </select>
-        <div class="monitor-actions">
-          <button class="btn btn-primary" id="btn-apply-m2">Terapkan</button>
-          <button class="btn btn-success" id="btn-open-m2">🔲 Buka Monitoring</button>
-        </div>
-      </div>
-
+    <div class="monitor-cards" id="monitor-cards">
+      <!-- Rendered dynamically by app.js -->
     </div>
 
     <div style="text-align:center">
@@ -148,7 +132,7 @@
     </div>
 
     <p class="monitor-instructions mt-4">
-      Pindahkan setiap window ke monitor fisik yang sesuai, lalu tekan <strong>F11</strong> untuk fullscreen.
+      PC/TV client di jaringan lokal cukup membuka langsung URL monitor di atas (mis. <code>/monitor.html?id=1</code>) lalu tekan <strong>F11</strong>. Perubahan dari Dashboard akan otomatis tersinkron secara real-time.
     </p>
   </div>
 
@@ -158,6 +142,7 @@
   <div class="tab-content" id="tab-cameras">
     <div class="section-header">
       <h2>Daftar Kamera</h2>
+      <button class="btn btn-primary" id="btn-add-camera">+ Tambah Kamera</button>
     </div>
 
     <div class="filter-row">
@@ -175,9 +160,11 @@
               <th>No</th>
               <th>Nama</th>
               <th>Area</th>
+              <th>Tipe</th>
               <th>Channel</th>
               <th>Stream ID</th>
               <th>Status</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="camera-tbody">
@@ -186,7 +173,7 @@
         </table>
       </div>
       <p class="text-muted text-sm mt-4">
-        Untuk menambah atau mengubah kamera, edit file <code>cameras.json</code> dan <code>go2rtc.yaml</code>, lalu refresh halaman ini.
+        Semua perubahan kamera disimpan di server (<code>data/cameras.json</code>) dan otomatis disinkronkan ke <code>go2rtc</code> serta layar monitor aktif.
       </p>
     </div>
   </div>
@@ -195,10 +182,10 @@
   <div class="toast-container" id="toast-container"></div>
 
   <!-- Scripts (load order matters) -->
-  <script src="js/config.js"></script>
-  <script src="js/presets.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/config.js?v=6"></script>
+  <script src="js/presets.js?v=6"></script>
+  <script src="js/layout.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 
 </body>
 </html>

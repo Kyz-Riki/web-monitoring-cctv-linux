@@ -16,17 +16,19 @@
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# API & Web Server
+# API (Internal — di-proxy oleh FastAPI server pada port 8080)
 # ------------------------------------------------------------------------------
 api:
-  listen: ":1984"         # Web UI + API di port 1984
-  static_dir: "./web"     # Serve file HTML/CSS/JS dari folder ./web
+  listen: "127.0.0.1:1984"  # Hanya lokal agar aman; WebUI bawaan go2rtc tetap utuh (tanpa static_dir)
 
 # ------------------------------------------------------------------------------
 # WebRTC
 # ------------------------------------------------------------------------------
 webrtc:
-  listen: ":8555"         # WebRTC UDP port
+  listen: ":8555"           # WebRTC UDP/TCP port (buka di firewall untuk client LAN)
+  # Uncomment & ganti dengan IP LAN server Linux jika diakses dari PC client lain:
+  # candidates:
+  #   - 192.168.1.XX:8555
 
 # ------------------------------------------------------------------------------
 # Streams — Substream (untuk grid monitoring)

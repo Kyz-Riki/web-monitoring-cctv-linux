@@ -1,6 +1,6 @@
 /**
  * layout.js — Layout Designer
- * Grid editor for creating/editing layout presets.
+ * Grid editor for creating/editing layout presets (server-side persisted).
  */
 window.LayoutDesigner = (function () {
   /* ---- State ---- */
@@ -22,21 +22,21 @@ window.LayoutDesigner = (function () {
 
     // Grid size inputs
     rowsInput.addEventListener('change', function () {
-      setGridSize(parseInt(this.value) || 1, currentColumns);
+      setGridSize(parseInt(this.value, 10) || 1, currentColumns);
     });
     colsInput.addEventListener('change', function () {
-      setGridSize(currentRows, parseInt(this.value) || 1);
+      setGridSize(currentRows, parseInt(this.value, 10) || 1);
     });
 
     // Quick size buttons
     document.querySelectorAll('[data-grid-size]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var parts = this.dataset.gridSize.split('x');
-        setGridSize(parseInt(parts[0]), parseInt(parts[1]));
+        setGridSize(parseInt(parts[0], 10), parseInt(parts[1], 10));
       });
     });
 
-    // Save button
+    // Save buttons
     document.getElementById('btn-save-preset').addEventListener('click', handleSave);
     document.getElementById('btn-save-new').addEventListener('click', handleSaveAsNew);
     document.getElementById('btn-reset-designer').addEventListener('click', reset);
@@ -57,6 +57,8 @@ window.LayoutDesigner = (function () {
 
   function populateAreaFilter() {
     var select = document.getElementById('designer-area-filter');
+    if (!select) return;
+    var previous = select.value;
     select.innerHTML = '<option value="">Semua Area</option>';
     ConfigManager.getAreas().forEach(function (area) {
       var opt = document.createElement('option');
@@ -64,6 +66,13 @@ window.LayoutDesigner = (function () {
       opt.textContent = area;
       select.appendChild(opt);
     });
+    if (previous) select.value = previous;
+  }
+
+  function refreshCameraCatalog() {
+    populateAreaFilter();
+    renderGrid();
+    renderCameraList();
   }
 
   /* ---- Grid ---- */
@@ -73,7 +82,6 @@ window.LayoutDesigner = (function () {
     var newTotal = rows * cols;
     var oldTotal = currentRows * currentColumns;
 
-    // Remove cameras from slots that are beyond new size
     if (newTotal < oldTotal) {
       for (var i = newTotal; i < oldTotal; i++) {
         delete slots[i];
@@ -93,6 +101,7 @@ window.LayoutDesigner = (function () {
   }
 
   function renderGrid() {
+    if (!gridPreview) return;
     gridPreview.innerHTML = '';
     gridPreview.style.gridTemplateColumns = 'repeat(' + currentColumns + ', 1fr)';
     gridPreview.style.gridTemplateRows = 'repeat(' + currentRows + ', 1fr)';
@@ -111,7 +120,15 @@ window.LayoutDesigner = (function () {
     var camId = slots[position];
     if (camId) {
       var cam = ConfigManager.getCameraById(camId);
-      div.textContent = cam ? cam.name : camId;
+      if (!cam) {
+        div.textContent = camId + ' (hilang)';
+        div.style.borderColor = '#dc2626';
+      } else if (!cam.enabled) {
+        div.textContent = cam.name + ' (nonaktif)';
+        div.style.opacity = '0.6';
+      } else {
+        div.textContent = cam.name;
+      }
       div.classList.add('occupied');
       div.draggable = true;
 
@@ -126,7 +143,6 @@ window.LayoutDesigner = (function () {
       div.appendChild(removeBtn);
     } else {
       div.textContent = 'Kosong';
-      // empty slots can be drop targets but not dragged
     }
 
     if (selectedSlot === position) {
@@ -134,11 +150,7 @@ window.LayoutDesigner = (function () {
     }
 
     div.addEventListener('click', function () {
-      if (selectedSlot === position) {
-        selectedSlot = null;
-      } else {
-        selectedSlot = position;
-      }
+      selectedSlot = (selectedSlot === position) ? null : position;
       renderGrid();
     });
 
@@ -150,12 +162,11 @@ window.LayoutDesigner = (function () {
       }
       e.dataTransfer.setData('text/plain', position.toString());
       e.dataTransfer.effectAllowed = 'move';
-      // Use setTimeout so the dragging class applies after drag starts
-      setTimeout(function() { div.classList.add('dragging'); }, 0);
+      setTimeout(function () { div.classList.add('dragging'); }, 0);
     });
 
     div.addEventListener('dragover', function (e) {
-      e.preventDefault(); // Necessary to allow dropping
+      e.preventDefault();
       e.dataTransfer.dropEffect = 'move';
       return false;
     });
@@ -166,10 +177,7 @@ window.LayoutDesigner = (function () {
     });
 
     div.addEventListener('dragleave', function (e) {
-      // Don't remove if moving to a child element inside this div
-      if (e.relatedTarget && div.contains(e.relatedTarget)) {
-        return;
-      }
+      if (e.relatedTarget && div.contains(e.relatedTarget)) return;
       div.classList.remove('drag-over');
     });
 
@@ -179,7 +187,7 @@ window.LayoutDesigner = (function () {
       div.classList.remove('drag-over');
       var sourcePosStr = e.dataTransfer.getData('text/plain');
       if (!sourcePosStr) return false;
-      
+
       var sourcePos = parseInt(sourcePosStr, 10);
       if (!isNaN(sourcePos) && sourcePos !== position) {
         swapSlots(sourcePos, position);
@@ -187,7 +195,7 @@ window.LayoutDesigner = (function () {
       return false;
     });
 
-    div.addEventListener('dragend', function (e) {
+    div.addEventListener('dragend', function () {
       div.classList.remove('dragging');
     });
 
@@ -196,6 +204,7 @@ window.LayoutDesigner = (function () {
 
   /* ---- Camera List ---- */
   function renderCameraList() {
+    if (!cameraList) return;
     cameraList.innerHTML = '';
     var areaFilter = document.getElementById('designer-area-filter').value;
     var searchTerm = (document.getElementById('designer-search').value || '').toLowerCase();
@@ -207,11 +216,11 @@ window.LayoutDesigner = (function () {
     if (searchTerm) {
       cameras = cameras.filter(function (c) {
         return c.name.toLowerCase().includes(searchTerm) ||
-               c.area.toLowerCase().includes(searchTerm);
+               c.area.toLowerCase().includes(searchTerm) ||
+               c.id.toLowerCase().includes(searchTerm);
       });
     }
 
-    // Track which cameras are used in current layout
     var usedCamIds = {};
     Object.values(slots).forEach(function (id) { usedCamIds[id] = true; });
 
@@ -232,7 +241,6 @@ window.LayoutDesigner = (function () {
 
       item.addEventListener('click', function () {
         if (selectedSlot !== null) {
-          // Check duplicate
           if (usedCamIds[cam.id] && slots[selectedSlot] !== cam.id) {
             if (typeof showToast === 'function') {
               showToast('Kamera sudah digunakan di slot lain', 'error');
@@ -240,7 +248,6 @@ window.LayoutDesigner = (function () {
             return;
           }
           assignCamera(selectedSlot, cam.id);
-          // Auto-advance to next empty slot
           var total = currentRows * currentColumns;
           var nextEmpty = null;
           for (var i = selectedSlot + 1; i < total; i++) {
@@ -275,8 +282,7 @@ window.LayoutDesigner = (function () {
     var tmp = slots[pos1];
     slots[pos1] = slots[pos2];
     slots[pos2] = tmp;
-    
-    // clean up empty slots
+
     if (!slots[pos1]) delete slots[pos1];
     if (!slots[pos2]) delete slots[pos2];
 
@@ -291,6 +297,7 @@ window.LayoutDesigner = (function () {
     rowsInput.value = currentRows;
     colsInput.value = currentColumns;
     presetNameInput.value = preset.name || '';
+    selectedSlot = null;
 
     slots = {};
     (preset.slots || []).forEach(function (s) {
@@ -316,19 +323,22 @@ window.LayoutDesigner = (function () {
 
   function getCurrentLayout() {
     var slotsArr = [];
-    Object.keys(slots).forEach(function (pos) {
-      slotsArr.push({ position: parseInt(pos), camera_id: slots[pos] });
-    });
+    Object.keys(slots)
+      .map(function (k) { return parseInt(k, 10); })
+      .sort(function (a, b) { return a - b; })
+      .forEach(function (pos) {
+        slotsArr.push({ position: pos, camera_id: slots[pos] });
+      });
     return {
-      name: presetNameInput.value.trim() || 'Preset Baru',
+      name: presetNameInput.value.trim(),
       columns: currentColumns,
       rows: currentRows,
       slots: slotsArr
     };
   }
 
-  /* ---- Save ---- */
-  function handleSave() {
+  /* ---- Save (Server-Side) ---- */
+  async function handleSave() {
     var layout = getCurrentLayout();
     if (!layout.name) {
       showToast('Masukkan nama preset', 'error');
@@ -339,35 +349,42 @@ window.LayoutDesigner = (function () {
       return;
     }
 
+    var isNew = !editingPresetId;
     if (editingPresetId) {
       layout.id = editingPresetId;
-    } else {
-      layout.id = 'preset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-    }
-    PresetManager.savePreset(layout);
-    showToast('Preset "' + layout.name + '" berhasil disimpan', 'success');
-
-    // Broadcast if monitors are using this preset
-    if (typeof bc !== 'undefined' && bc) {
-      bc.postMessage({ type: 'preset-updated', presetId: layout.id });
     }
 
-    // Refresh preset list if on that tab
-    if (typeof renderPresetList === 'function') renderPresetList();
+    try {
+      var saved = await PresetManager.savePreset(layout, isNew);
+      editingPresetId = saved.id;
+      showToast('Preset "' + saved.name + '" disimpan di server', 'success');
+      if (typeof renderPresetList === 'function') renderPresetList();
+      if (typeof renderMonitorControl === 'function') renderMonitorControl();
+    } catch (err) {
+      showToast('Gagal menyimpan preset: ' + err.message, 'error');
+    }
   }
 
-  function handleSaveAsNew() {
+  async function handleSaveAsNew() {
     var layout = getCurrentLayout();
     if (!layout.name) {
       showToast('Masukkan nama preset', 'error');
       return;
     }
-    layout.id = 'preset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-    editingPresetId = layout.id;
-    PresetManager.savePreset(layout);
-    showToast('Preset baru "' + layout.name + '" berhasil dibuat', 'success');
+    if (layout.slots.length === 0) {
+      showToast('Layout kosong — tambahkan minimal satu kamera', 'error');
+      return;
+    }
 
-    if (typeof renderPresetList === 'function') renderPresetList();
+    try {
+      var saved = await PresetManager.savePreset(layout, true);
+      editingPresetId = saved.id;
+      showToast('Preset baru "' + saved.name + '" dibuat di server', 'success');
+      if (typeof renderPresetList === 'function') renderPresetList();
+      if (typeof renderMonitorControl === 'function') renderMonitorControl();
+    } catch (err) {
+      showToast('Gagal membuat preset baru: ' + err.message, 'error');
+    }
   }
 
   /* ---- Public API ---- */
@@ -382,6 +399,7 @@ window.LayoutDesigner = (function () {
     swapSlots: swapSlots,
     getCurrentLayout: getCurrentLayout,
     renderGrid: renderGrid,
-    renderCameraList: renderCameraList
+    renderCameraList: renderCameraList,
+    refreshCameraCatalog: refreshCameraCatalog
   };
 })();

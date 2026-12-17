@@ -19,6 +19,19 @@ html, body {
   border-bottom: 1px solid #1e293b;
   padding: 16px 24px;
 }
+.header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 .app-header h1 {
   font-size: 20px;
   font-weight: 700;
@@ -429,15 +442,86 @@ tr:hover td { background: rgba(55, 65, 81, 0.3); }
   padding: 24px;
   min-width: 350px;
   max-width: 450px;
+  max-height: 90vh;
+  overflow-y: auto;
   border: 1px solid #374151;
+}
+.modal-box.modal-wide {
+  width: min(640px, 94vw);
+  max-width: 640px;
 }
 .modal-box h3 { margin-bottom: 12px; font-size: 16px; }
 .modal-box p { margin-bottom: 16px; color: #9ca3af; font-size: 13px; }
-.modal-box input { width: 100%; margin-bottom: 16px; }
+.modal-box input[type="text"],
+.modal-box input[type="number"],
+.modal-box select,
+.modal-box textarea { width: 100%; }
+.modal-box > input { margin-bottom: 16px; }
 .modal-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #e5e7eb;
+  font-size: 13px;
+}
+.checkbox-row input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.monitor-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 4px;
+}
+.monitor-card-head .btn-del-monitor {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.monitor-url-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #374151;
+}
+.monitor-url {
+  font-size: 11px;
+  color: #9ca3af;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+  text-align: left;
+}
+.action-group {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 /* ---- Scrollbar ---- */

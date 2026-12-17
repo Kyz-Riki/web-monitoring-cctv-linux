@@ -1,20 +1,32 @@
 /**
- * config.js — Configuration Loader
- * Loads cameras.json and presets.json, provides lookup helpers.
+ * config.js — Server-Side Camera Configuration Manager
+ * Loads and manages cameras via FastAPI backend (/api/cameras & /api/admin/cameras).
  */
 window.ConfigManager = (function () {
-  let _cameras = [];
-  let _defaultPresets = [];
+  var _cameras = [];
+  var _isAdmin = false;
 
-  async function init() {
-    const [camRes, preRes] = await Promise.all([
-      fetch('config/cameras.json'),
-      fetch('config/presets.json')
-    ]);
-    const camData = await camRes.json();
-    const preData = await preRes.json();
-    _cameras = camData.cameras || [];
-    _defaultPresets = preData.presets || [];
+  async function _request(url, options) {
+    var resp = await fetch(url, Object.assign({ cache: 'no-store' }, options || {}));
+    var data = null;
+    try { data = await resp.json(); } catch (e) {}
+    if (!resp.ok) {
+      var msg = (data && data.detail) ? data.detail : ('HTTP ' + resp.status);
+      throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
+    }
+    return data;
+  }
+
+  async function init(options) {
+    _isAdmin = !!(options && options.admin);
+    await refresh();
+  }
+
+  async function refresh() {
+    var endpoint = _isAdmin ? '/api/admin/cameras' : '/api/cameras';
+    var data = await _request(endpoint);
+    _cameras = (data && data.cameras) || [];
+    return _cameras;
   }
 
   function getCameras() {
@@ -39,17 +51,50 @@ window.ConfigManager = (function () {
     return _cameras.filter(function (c) { return c.area === area; });
   }
 
-  function getDefaultPresets() {
-    return _defaultPresets;
+  async function createCamera(payload) {
+    var res = await _request('/api/cameras', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res && res.camera) {
+      _cameras.push(res.camera);
+    }
+    return res;
+  }
+
+  async function updateCamera(id, payload) {
+    var res = await _request('/api/cameras/' + encodeURIComponent(id), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res && res.camera) {
+      var idx = _cameras.findIndex(function (c) { return c.id === id; });
+      if (idx >= 0) _cameras[idx] = res.camera;
+      else _cameras.push(res.camera);
+    }
+    return res;
+  }
+
+  async function deleteCamera(id) {
+    var res = await _request('/api/cameras/' + encodeURIComponent(id), {
+      method: 'DELETE'
+    });
+    _cameras = _cameras.filter(function (c) { return c.id !== id; });
+    return res;
   }
 
   return {
     init: init,
+    refresh: refresh,
     getCameras: getCameras,
     getEnabledCameras: getEnabledCameras,
     getCameraById: getCameraById,
     getAreas: getAreas,
     getCamerasByArea: getCamerasByArea,
-    getDefaultPresets: getDefaultPresets
+    createCamera: createCamera,
+    updateCamera: updateCamera,
+    deleteCamera: deleteCamera
   };
 })();

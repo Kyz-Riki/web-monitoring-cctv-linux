@@ -1,177 +1,167 @@
 /**
- * presets.js — Preset Manager
- * Manages layout presets: merge defaults + user presets from localStorage.
- *
- * localStorage keys:
- *   cctv_user_presets  — JSON array of user-created/edited presets
- *   cctv_monitor_1     — preset ID active on Monitor 1
- *   cctv_monitor_2     — preset ID active on Monitor 2
+ * presets.js — Server-Side Preset & Monitor Manager
+ * Stores presets and monitor assignments on the FastAPI backend (no localStorage).
  */
 window.PresetManager = (function () {
-  var STORAGE_KEY = 'cctv_user_presets';
-  var HIDDEN_KEY = 'cctv_hidden_defaults';
-  var _presets = []; // merged list
+  var _presets = [];
+  var _monitors = [];
 
-  /* ---- helpers ---- */
-  function _generateId() {
-    return 'preset-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
-  }
-
-  function _readUserPresets() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-    } catch (e) {
-      return [];
+  async function _request(url, options) {
+    var resp = await fetch(url, Object.assign({ cache: 'no-store' }, options || {}));
+    var data = null;
+    try { data = await resp.json(); } catch (e) {}
+    if (!resp.ok) {
+      var msg = (data && data.detail) ? data.detail : ('HTTP ' + resp.status);
+      throw new Error(typeof msg === 'string' ? msg : JSON.stringify(msg));
     }
+    return data;
   }
 
-  function _readHiddenDefaults() {
-    try {
-      return JSON.parse(localStorage.getItem(HIDDEN_KEY)) || [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function _writeUserPresets(arr) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
-  }
-  
-  function _writeHiddenDefaults(arr) {
-    localStorage.setItem(HIDDEN_KEY, JSON.stringify(arr));
-  }
-
-  function _merge() {
-    var defaults = ConfigManager.getDefaultPresets();
-    var userArr = _readUserPresets();
-    var hiddenArr = _readHiddenDefaults();
-    
-    var userMap = {};
-    userArr.forEach(function (p) { userMap[p.id] = p; });
-    
-    var hiddenMap = {};
-    hiddenArr.forEach(function (id) { hiddenMap[id] = true; });
-
-    // Start with defaults, override with user version if exists, skip if hidden
-    var merged = [];
-    defaults.forEach(function (d) {
-      if (userMap[d.id]) {
-         merged.push(userMap[d.id]);
-      } else if (!hiddenMap[d.id]) {
-         merged.push(d);
-      }
-    });
-    
-    // Add user-only presets (not in defaults)
-    var defaultIds = {};
-    defaults.forEach(function (d) { defaultIds[d.id] = true; });
-    userArr.forEach(function (p) {
-      if (!defaultIds[p.id]) merged.push(p);
-    });
-    _presets = merged;
-  }
-
-  /* ---- public API ---- */
   async function init() {
-    _merge();
+    await refresh();
   }
 
+  async function refresh() {
+    var results = await Promise.all([
+      _request('/api/presets'),
+      _request('/api/monitors')
+    ]);
+    _presets = (results[0] && results[0].presets) || [];
+    _monitors = (results[1] && results[1].monitors) || [];
+  }
+
+  /* ---- Presets ---- */
   function getPresets() {
-    _merge(); // always re-merge to catch localStorage changes from other tabs
     return _presets;
   }
 
   function getPresetById(id) {
-    return getPresets().find(function (p) { return p.id === id; }) || null;
+    return _presets.find(function (p) { return p.id === id; }) || null;
   }
 
-  function savePreset(preset) {
-    var userArr = _readUserPresets();
-    var idx = userArr.findIndex(function (p) { return p.id === preset.id; });
-    preset.updated_at = new Date().toISOString();
-    if (!preset.created_at) preset.created_at = preset.updated_at;
-    if (idx >= 0) {
-      userArr[idx] = preset;
+  async function savePreset(preset, isNew) {
+    var exists = !isNew && preset.id && !!getPresetById(preset.id);
+    var saved;
+    if (exists) {
+      saved = await _request('/api/presets/' + encodeURIComponent(preset.id), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: preset.name,
+          columns: preset.columns,
+          rows: preset.rows,
+          slots: preset.slots || []
+        })
+      });
+      var idx = _presets.findIndex(function (p) { return p.id === saved.id; });
+      if (idx >= 0) _presets[idx] = saved;
+      else _presets.push(saved);
     } else {
-      userArr.push(preset);
+      saved = await _request('/api/presets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: preset.id || undefined,
+          name: preset.name,
+          columns: preset.columns,
+          rows: preset.rows,
+          slots: preset.slots || []
+        })
+      });
+      _presets.push(saved);
     }
-    _writeUserPresets(userArr);
-    
-    // If it was hidden, un-hide it
-    var hiddenArr = _readHiddenDefaults();
-    if (hiddenArr.includes(preset.id)) {
-       _writeHiddenDefaults(hiddenArr.filter(function(hid) { return hid !== preset.id; }));
-    }
-    
-    _merge();
+    return saved;
   }
 
-  function deletePreset(id) {
-    // 1. Remove from user presets if it exists
-    var userArr = _readUserPresets();
-    var filteredUserArr = userArr.filter(function (p) { return p.id !== id; });
-    
-    if (filteredUserArr.length !== userArr.length) {
-       _writeUserPresets(filteredUserArr);
-    }
-    
-    // 2. Mark as hidden in case it was a default preset
-    var defaults = ConfigManager.getDefaultPresets();
-    var isDefault = defaults.find(function(d) { return d.id === id; });
-    
-    if (isDefault) {
-       var hiddenArr = _readHiddenDefaults();
-       if (!hiddenArr.includes(id)) {
-          hiddenArr.push(id);
-          _writeHiddenDefaults(hiddenArr);
-       }
-    }
-    
-    _merge();
+  async function deletePreset(id) {
+    var res = await _request('/api/presets/' + encodeURIComponent(id), {
+      method: 'DELETE'
+    });
+    _presets = _presets.filter(function (p) { return p.id !== id; });
+    // Clear active preset locally on affected monitors
+    _monitors.forEach(function (m) {
+      if (m.active_preset_id === id) m.active_preset_id = null;
+    });
+    return res;
   }
 
-  function duplicatePreset(id, newName) {
-    var src = getPresetById(id);
-    if (!src) return null;
-    var copy = JSON.parse(JSON.stringify(src));
-    copy.id = _generateId();
-    copy.name = newName || src.name + ' (copy)';
-    copy.created_at = new Date().toISOString();
-    copy.updated_at = copy.created_at;
-    savePreset(copy);
+  async function duplicatePreset(id, newName) {
+    var copy = await _request('/api/presets/' + encodeURIComponent(id) + '/duplicate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: newName || null })
+    });
+    _presets.push(copy);
     return copy;
   }
 
   function exportPresets() {
-    var data = JSON.stringify(getPresets(), null, 2);
-    var blob = new Blob([data], { type: 'application/json' });
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
+    a.href = '/api/presets/export';
     a.download = 'cctv-presets-' + new Date().toISOString().slice(0, 10) + '.json';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
-    URL.revokeObjectURL(a.href);
   }
 
-  function importPresets(jsonString) {
-    var arr = JSON.parse(jsonString);
-    if (!Array.isArray(arr)) throw new Error('Format JSON tidak valid');
-    // If wrapped in { presets: [] }
-    if (arr.presets) arr = arr.presets;
-    arr.forEach(function (p) { savePreset(p); });
+  async function importPresets(jsonString) {
+    var parsed = JSON.parse(jsonString);
+    var res = await _request('/api/presets/import', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(parsed)
+    });
+    await refresh();
+    return res;
+  }
+
+  /* ---- Monitors ---- */
+  function getMonitors() {
+    return _monitors;
+  }
+
+  function getMonitorById(monitorId) {
+    return _monitors.find(function (m) { return String(m.id) === String(monitorId); }) || null;
   }
 
   function getMonitorPresetId(monitorId) {
-    return localStorage.getItem('cctv_monitor_' + monitorId) || null;
+    var mon = getMonitorById(monitorId);
+    return (mon && mon.active_preset_id) ? mon.active_preset_id : null;
   }
 
-  function setMonitorPresetId(monitorId, presetId) {
-    localStorage.setItem('cctv_monitor_' + monitorId, presetId);
+  async function setMonitorPresetId(monitorId, presetId) {
+    var updated = await _request('/api/monitors/' + encodeURIComponent(monitorId), {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ active_preset_id: presetId || null })
+    });
+    var idx = _monitors.findIndex(function (m) { return String(m.id) === String(monitorId); });
+    if (idx >= 0) _monitors[idx] = updated;
+    else _monitors.push(updated);
+    return updated;
+  }
+
+  async function createMonitor(name) {
+    var created = await _request('/api/monitors', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name })
+    });
+    _monitors.push(created);
+    return created;
+  }
+
+  async function deleteMonitor(monitorId) {
+    var res = await _request('/api/monitors/' + encodeURIComponent(monitorId), {
+      method: 'DELETE'
+    });
+    _monitors = _monitors.filter(function (m) { return String(m.id) !== String(monitorId); });
+    return res;
   }
 
   return {
     init: init,
+    refresh: refresh,
     getPresets: getPresets,
     getPresetById: getPresetById,
     savePreset: savePreset,
@@ -179,7 +169,11 @@ window.PresetManager = (function () {
     duplicatePreset: duplicatePreset,
     exportPresets: exportPresets,
     importPresets: importPresets,
+    getMonitors: getMonitors,
+    getMonitorById: getMonitorById,
     getMonitorPresetId: getMonitorPresetId,
-    setMonitorPresetId: setMonitorPresetId
+    setMonitorPresetId: setMonitorPresetId,
+    createMonitor: createMonitor,
+    deleteMonitor: deleteMonitor
   };
 })();

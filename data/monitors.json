@@ -1,0 +1,16 @@
+{
+  "monitors": [
+    {
+      "id": "1",
+      "name": "Monitor 1",
+      "active_preset_id": "preset-monitor-1",
+      "updated_at": "2026-12-16T09:37:04Z"
+    },
+    {
+      "id": "2",
+      "name": "Monitor 2",
+      "active_preset_id": "preset-monitor-2",
+      "updated_at": "2026-12-17T01:16:49Z"
+    }
+  ]
+}

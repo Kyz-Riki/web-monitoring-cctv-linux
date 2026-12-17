@@ -1,0 +1,606 @@
+{
+  "cameras": [
+    {
+      "id": "cam-001",
+      "name": "Gerbang Depan 1",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 1,
+      "stream_id": "cam-001",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=1&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-002",
+      "name": "Gerbang Depan 2",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 2,
+      "stream_id": "cam-002",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=2&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-003",
+      "name": "Pos Security",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 3,
+      "stream_id": "cam-003",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=3&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-004",
+      "name": "Musholla",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 4,
+      "stream_id": "cam-004",
+      "enabled": true,
+      "description": "Placeholder (menunggu channel NVR)",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=4&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-005",
+      "name": "Kantin",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 5,
+      "stream_id": "cam-005",
+      "enabled": true,
+      "description": "Placeholder (menunggu channel NVR)",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=5&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-006",
+      "name": "Parkir Mobil",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 6,
+      "stream_id": "cam-006",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=6&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-007",
+      "name": "Hal Depan",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 7,
+      "stream_id": "cam-007",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=7&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-008",
+      "name": "Hal Warehouse",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 8,
+      "stream_id": "cam-008",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=8&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-009",
+      "name": "Gerbang Warehouse",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 9,
+      "stream_id": "cam-009",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=9&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-010",
+      "name": "Parkir Motor 1",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 10,
+      "stream_id": "cam-010",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=10&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-011",
+      "name": "Parkir Motor 2",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 11,
+      "stream_id": "cam-011",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=11&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-012",
+      "name": "Pintu Lobby",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 12,
+      "stream_id": "cam-012",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=12&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-013",
+      "name": "Pintu Masuk",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 13,
+      "stream_id": "cam-013",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=13&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-014",
+      "name": "Ruang Tamu",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 14,
+      "stream_id": "cam-014",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=14&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-015",
+      "name": "Coffee Break",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 15,
+      "stream_id": "cam-015",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=15&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-016",
+      "name": "Ruang Logistik",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 16,
+      "stream_id": "cam-016",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=16&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-017",
+      "name": "Lantai 2_1",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 17,
+      "stream_id": "cam-017",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=17&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-018",
+      "name": "Office Lantai 2",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 18,
+      "stream_id": "cam-018",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=18&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-019",
+      "name": "Lantai 2_3",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 19,
+      "stream_id": "cam-019",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=19&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-020",
+      "name": "Server",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 20,
+      "stream_id": "cam-020",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=20&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-021",
+      "name": "Lantai 3",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 21,
+      "stream_id": "cam-021",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=21&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-022",
+      "name": "Pantry Lantai 3",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 22,
+      "stream_id": "cam-022",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=22&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-023",
+      "name": "Auditorium 1",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 23,
+      "stream_id": "cam-023",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=23&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-024",
+      "name": "Auditorium 2",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 24,
+      "stream_id": "cam-024",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=24&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-025",
+      "name": "Failing Room",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 25,
+      "stream_id": "cam-025",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=25&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-026",
+      "name": "Office Lantai 3",
+      "area": "Area Depan",
+      "type": "dahua_nvr",
+      "channel": 26,
+      "stream_id": "cam-026",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=26&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-027",
+      "name": "Warehouse 1",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 27,
+      "stream_id": "cam-027",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=27&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-028",
+      "name": "Warehouse 2",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 28,
+      "stream_id": "cam-028",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=28&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-029",
+      "name": "Warehouse 3",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 29,
+      "stream_id": "cam-029",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=29&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-030",
+      "name": "Warehouse 4",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 30,
+      "stream_id": "cam-030",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=30&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-031",
+      "name": "GD2 Gerbang Depan",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 31,
+      "stream_id": "cam-031",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=31&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-032",
+      "name": "Ged 2_2",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 32,
+      "stream_id": "cam-032",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=32&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-033",
+      "name": "Ged 2_3",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 33,
+      "stream_id": "cam-033",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=33&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-034",
+      "name": "Ged 2_4",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 34,
+      "stream_id": "cam-034",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=34&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-035",
+      "name": "Ged 2_5",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 35,
+      "stream_id": "cam-035",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=35&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-036",
+      "name": "Ged 2_container",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 36,
+      "stream_id": "cam-036",
+      "enabled": false,
+      "description": "Placeholder (menunggu channel NVR)",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=36&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-037",
+      "name": "Ged 1_1",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 37,
+      "stream_id": "cam-037",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=37&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-038",
+      "name": "Ged 1_2",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 38,
+      "stream_id": "cam-038",
+      "enabled": true,
+      "description": "Placeholder (menunggu channel NVR)",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=38&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-039",
+      "name": "Ged 1_3",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 39,
+      "stream_id": "cam-039",
+      "enabled": false,
+      "description": "Placeholder (menunggu channel NVR)",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=39&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-040",
+      "name": "Ged 1_4",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 40,
+      "stream_id": "cam-040",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=40&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-041",
+      "name": "Area Painting",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 41,
+      "stream_id": "cam-041",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=41&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-042",
+      "name": "Valvindo Unity Arena",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 42,
+      "stream_id": "cam-042",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=42&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    },
+    {
+      "id": "cam-043",
+      "name": "Mesh",
+      "area": "Area Belakang",
+      "type": "dahua_nvr",
+      "channel": 43,
+      "stream_id": "cam-043",
+      "enabled": true,
+      "description": "",
+      "sources": [
+        "rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=43&subtype=1#transport=tcp#video=h264"
+      ],
+      "raw_stream": null
+    }
+  ]
+}
