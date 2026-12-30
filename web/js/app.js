@@ -160,11 +160,48 @@ function openCameraModal(existingCamera) {
 
   var typeSelect = overlay.querySelector('#cam-type');
   var rawWrap = overlay.querySelector('#raw-stream-wrap');
+  var streamIdInput = overlay.querySelector('#cam-stream-id');
+  var sourcesInput = overlay.querySelector('#cam-sources');
+  var rawIdInput = overlay.querySelector('#cam-raw-id');
+  var rawSrcInput = overlay.querySelector('#cam-raw-src');
+
+  function suggestNextCameraId() {
+    var maxNum = 0;
+    ConfigManager.getCameras().forEach(function (c) {
+      var m = /^cam-(\d+)$/.exec(c.id || '');
+      if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+    });
+    return 'cam-' + String(maxNum + 1).padStart(3, '0');
+  }
+
+  function applyXiaomiTemplateIfEmpty() {
+    if (isEdit || typeSelect.value !== 'xiaomi_c302') return;
+    var sid = streamIdInput.value.trim() || suggestNextCameraId();
+    if (!streamIdInput.value.trim()) streamIdInput.value = sid;
+    if (!rawIdInput.value.trim()) rawIdInput.value = sid + '-raw';
+    if (!sourcesInput.value.trim()) sourcesInput.value = 'ffmpeg:' + rawIdInput.value.trim() + '#video=h264';
+  }
+
   function toggleRawVisibility() {
     var showRaw = typeSelect.value === 'xiaomi_c302' || typeSelect.value === 'custom' || !!cam.raw_stream;
     rawWrap.style.display = showRaw ? 'block' : 'none';
+    if (typeSelect.value === 'xiaomi_c302') {
+      applyXiaomiTemplateIfEmpty();
+    } else if (!isEdit && !rawSrcInput.value.trim()) {
+      if (/^ffmpeg:cam-\d+-raw#video=h264$/.test(sourcesInput.value.trim())) sourcesInput.value = '';
+      if (/^cam-\d+-raw$/.test(rawIdInput.value.trim())) rawIdInput.value = '';
+    }
   }
+
   typeSelect.addEventListener('change', toggleRawVisibility);
+  rawIdInput.addEventListener('input', function () {
+    if (!isEdit && typeSelect.value === 'xiaomi_c302' && rawIdInput.value.trim()) {
+      var curSrc = sourcesInput.value.trim();
+      if (!curSrc || /^ffmpeg:[^\s#]+#video=h264$/.test(curSrc)) {
+        sourcesInput.value = 'ffmpeg:' + rawIdInput.value.trim() + '#video=h264';
+      }
+    }
+  });
   toggleRawVisibility();
 
   overlay.querySelector('#modal-cancel').onclick = function () { overlay.remove(); };
