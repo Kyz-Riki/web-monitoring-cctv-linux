@@ -24,6 +24,7 @@ from .models import (
     Preset,
     PresetCreate,
     PresetUpdate,
+    RawStream,
 )
 
 
@@ -161,7 +162,8 @@ class DataStore:
             raw = json.loads(legacy_cam_file.read_text(encoding="utf-8"))
             for item in raw.get("cameras", []):
                 stream_id = item.get("stream_id") or item["id"]
-                sources = list(streams_map.get(stream_id, []))
+                sources = list(streams_map.get(stream_id, [])) or list(item.get("sources", []))
+                raw_item = item.get("raw_stream")
                 cam = CameraAdmin(
                     id=item["id"],
                     name=item.get("name", item["id"]),
@@ -170,6 +172,7 @@ class DataStore:
                     channel=item.get("channel"),
                     stream_id=stream_id,
                     sources=sources,
+                    raw_stream=RawStream(**raw_item) if isinstance(raw_item, dict) else None,
                     enabled=bool(item.get("enabled", True)),
                     description=item.get("description", ""),
                 )

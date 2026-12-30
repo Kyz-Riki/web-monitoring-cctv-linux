@@ -386,6 +386,74 @@
       "stream_id": "cam-043",
       "enabled": true,
       "description": ""
+    },
+    {
+      "id": "cam-044",
+      "name": "GD2 Office L2",
+      "area": "Area Belakang",
+      "type": "xiaomi_c302",
+      "channel": null,
+      "stream_id": "cam-044",
+      "enabled": true,
+      "description": "Xiaomi C302 (172.16.20.176 / MAC C0:2E:DF:C4:ED:23)",
+      "sources": [
+        "ffmpeg:cam-044-raw#video=h264"
+      ],
+      "raw_stream": {
+        "stream_id": "cam-044-raw",
+        "source": "xiaomi://6900879745:sg@172.16.20.176?did=1183666601&model=xiaomi.camera.c302n&subtype=sd"
+      }
+    },
+    {
+      "id": "cam-045",
+      "name": "Valve Service",
+      "area": "Area Belakang",
+      "type": "xiaomi_c302",
+      "channel": null,
+      "stream_id": "cam-045",
+      "enabled": true,
+      "description": "Xiaomi C302 (172.16.20.181 / MAC C0:2E:DF:C4:A2:C5)",
+      "sources": [
+        "ffmpeg:cam-045-raw#video=h264"
+      ],
+      "raw_stream": {
+        "stream_id": "cam-045-raw",
+        "source": "xiaomi://6900879745:sg@172.16.20.181?did=1183668964&model=xiaomi.camera.c302n&subtype=sd"
+      }
+    },
+    {
+      "id": "cam-046",
+      "name": "LTSA BPN Office",
+      "area": "Area BPN",
+      "type": "xiaomi_c302",
+      "channel": null,
+      "stream_id": "cam-046",
+      "enabled": false,
+      "description": "Xiaomi C302 (192.168.8.208 / MAC C0:2E:DF:C7:B5:D9)",
+      "sources": [
+        "ffmpeg:cam-046-raw#video=h264"
+      ],
+      "raw_stream": {
+        "stream_id": "cam-046-raw",
+        "source": "xiaomi://6900879745:sg@192.168.8.208?did=1183696283&model=xiaomi.camera.c302n&subtype=sd"
+      }
+    },
+    {
+      "id": "cam-047",
+      "name": "LTSA BPN Tools",
+      "area": "Area BPN",
+      "type": "xiaomi_c302",
+      "channel": null,
+      "stream_id": "cam-047",
+      "enabled": false,
+      "description": "Xiaomi C302 (192.168.8.4 / MAC 94:FF:7D:CF:C2:87)",
+      "sources": [
+        "ffmpeg:cam-047-raw#video=h264"
+      ],
+      "raw_stream": {
+        "stream_id": "cam-047-raw",
+        "source": "xiaomi://6900879745:sg@192.168.8.4?did=1192321562&model=xiaomi.camera.c302n&subtype=sd"
+      }
     }
   ]
 }
