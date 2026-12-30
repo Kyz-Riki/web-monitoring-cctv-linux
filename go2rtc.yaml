@@ -35,6 +35,14 @@ webrtc:
 # ------------------------------------------------------------------------------
 
 streams:
+  cam-046-raw:
+    - xiaomi://6900879745:sg@192.168.8.208?did=1183696283&model=xiaomi.camera.c302n&subtype=sd
+  cam-046:
+    - ffmpeg:cam-046-raw#video=h264
+  cam-047-raw:
+    - xiaomi://6900879745:sg@192.168.8.4?did=1192321562&model=xiaomi.camera.c302n&subtype=sd
+  cam-047:
+    - ffmpeg:cam-047-raw#video=h264
 
   # Backup config camera nvr ip 192.168.1.200
   # # === Pos (3 kamera) ===
@@ -126,17 +134,15 @@ streams:
   cam-033: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=33&subtype=1#transport=tcp#video=h264  
   cam-034: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=34&subtype=1#transport=tcp#video=h264  
   cam-035: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=35&subtype=1#transport=tcp#video=h264  
-  cam-036: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=36&subtype=1#transport=tcp#video=h264  
   cam-037: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=37&subtype=1#transport=tcp#video=h264  
   cam-038: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=38&subtype=1#transport=tcp#video=h264  
-  cam-039: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=39&subtype=1#transport=tcp#video=h264  
   cam-040: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=40&subtype=1#transport=tcp#video=h264  
   cam-041: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=41&subtype=1#transport=tcp#video=h264 
   cam-042: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=42&subtype=1#transport=tcp#video=h264  
   cam-043: rtsp://admin:admin123@192.168.1.100:554/cam/realmonitor?channel=43&subtype=1#transport=tcp#video=h264  
 
   # === Xiaomi Smart Camera C302 (transcode H.265 -> H.264 via CPU ffmpeg) ===
-  cam-044-raw: "xiaomi://6900879745:sg@172.16.20.176?did=1183666601&model=xiaomi.camera.c302n&subtype=sd"
+  cam-044-raw: "xiaomi://6900879745:sg@172.16.20.176?did=1183666601&model=xiaomi.camera.c302n&subtype=sd&transport=tcp"
   cam-044: "ffmpeg:cam-044-raw#video=h264"
   cam-045-raw: "xiaomi://6900879745:sg@172.16.20.181?did=1183668964&model=xiaomi.camera.c302n&subtype=sd"
   cam-045: "ffmpeg:cam-045-raw#video=h264"
@@ -153,3 +159,5 @@ streams:
   # Uncomment jika ingin fitur zoom kamera ke resolusi tinggi.
   # cam-001-main: rtsp://admin:admin123@192.168.1.200:554/cam/realmonitor?channel=1&subtype=0
   # ...tambahkan sesuai kebutuhan
+xiaomi:
+  "6900879745": V1:9d2wTZnSKA8D7PcQtwbCZK6JilZqurDl1LEExTVOhaAj8dr3idM/OZUU85Rp6iy9kgpgdq3KdT3VMZWniJxm+gxXG7RPR0BwBVbCF8Xc/ba8AkW7YnDyCDvWNbZAvcYNaCz8zSDSFD+f6zTJB7KH0C8Mw66Zpx8rjXLy0x7YN9pq6wHIjXVtvUi1dkpmOK52M2flMOFXyAIR1JsCWu3SZqnNakkVulVsityT2ECrciGpEPxDQDeUmzyflWIpETmHiRBn/gMEsPNRS0PPqAN/FKHqXIN2yGfSYrTqP8B7/OI=

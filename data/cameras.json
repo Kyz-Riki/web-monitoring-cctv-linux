@@ -643,7 +643,7 @@
       "type": "xiaomi_c302",
       "channel": null,
       "stream_id": "cam-046",
-      "enabled": false,
+      "enabled": true,
       "description": "Xiaomi C302 (192.168.8.208 / MAC C0:2E:DF:C7:B5:D9)",
       "sources": [
         "ffmpeg:cam-046-raw#video=h264"
@@ -660,7 +660,7 @@
       "type": "xiaomi_c302",
       "channel": null,
       "stream_id": "cam-047",
-      "enabled": false,
+      "enabled": true,
       "description": "Xiaomi C302 (192.168.8.4 / MAC 94:FF:7D:CF:C2:87)",
       "sources": [
         "ffmpeg:cam-047-raw#video=h264"

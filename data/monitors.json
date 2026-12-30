@@ -4,13 +4,19 @@
       "id": "1",
       "name": "Monitor 1",
       "active_preset_id": "preset-monitor-1",
-      "updated_at": "2026-12-16T09:37:04Z"
+      "updated_at": "2026-12-30T08:27:27Z"
     },
     {
       "id": "2",
       "name": "Monitor 2",
       "active_preset_id": "preset-monitor-2",
       "updated_at": "2026-12-17T01:16:49Z"
+    },
+    {
+      "id": "3",
+      "name": "Monitor 3",
+      "active_preset_id": "preset-1a2c5fd9a72-6fedc1",
+      "updated_at": "2026-12-30T08:28:55Z"
     }
   ]
 }
